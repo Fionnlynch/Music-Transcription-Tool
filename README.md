@@ -1,14 +1,30 @@
-# 🎵 Audio Transcription Workspace
+# 🎵 Music Transcription Tool
 
-A client-side utility engineered to optimize acoustic analysis by executing real-time playback streaming, state-driven speed moderation, and frequency isolation.
+A browser-based audio utility built to help musicians slow down, isolate, and transcribe tracks locally without uploading files to a server.
 
-## 🛠️ System Architecture & Mechanics
+---
 
-* **Acoustic Focus Isolation Engine:** Implements a hardware-accelerated native Web Audio API graph utilizing a `BiquadFilterNode` configured as a bandpass filter matrix. It dynamically targets the 1kHz midrange threshold, suppressing low-end mud and extreme highs to isolate buried instrumentation in real time.
-* **Temporal Control Logic:** Employs event listeners tracking native `input` streams to dynamically scale browser multimedia rendering speeds (`HTMLMediaElement.playbackRate`) between 0.5x and 1.5x.
-* **Memory Management:** Utilizes memory-isolated resource pointers via `URL.createObjectURL` to map locally uploaded audio payloads instantly into RAM without server-side transit or data retention.
-* **Interface UI Stack & Architecture:** Structured using semantic HTML5 layouts styled with responsive CSS Custom Properties (variables). Runtime configurations are managed via an Object-Oriented JavaScript blueprint pattern (`VisualizerTheme`) to ensure modular data isolation.
+### ✨ Features
 
-## 🚀 Future Roadmap & Scalability
+* **Instrument Isolation (Frequency Filter):** Uses the browser's Web Audio API (`BiquadFilterNode`) to focus on the 1kHz midrange, reducing heavy bass and treble so buried instruments and vocals are easier to hear.
+* **Real-Time Speed Control:** Adjusts audio playback speed smoothly between **0.5x and 1.5x** using JavaScript (`playbackRate`) without needing external software.
+* **Local & Private Playback:** Loads audio files directly into the browser using `URL.createObjectURL`, keeping files on your device with zero server uploads.
+* **Clean, Responsive Interface:** Built with semantic HTML, CSS variables, and an object-oriented JavaScript structure (`VisualizerTheme`) to manage UI settings cleanly.
 
-* **Phase 2 Implementation:** Unlocking the `<canvas>` buffer context by piping our existing `AudioContext` timeline graph into an `AnalyserNode` to render real-time acoustic waveform visualizers utilizing the pre-configured theme objects.
+---
+
+### 💻 Tech Stack
+* **HTML & CSS** (Semantic layout, CSS custom properties)
+* **JavaScript** (Web Audio API, DOM manipulation, Object-Oriented Programming)
+
+---
+
+### 🚀 How to Run Locally
+1. Clone or download this repository to your computer.
+2. Open `index.html` in any modern web browser (Chrome, Safari, Firefox, or Edge).
+3. Select an audio file from your device and use the controls to adjust playback speed or toggle frequency isolation.
+
+---
+
+### 🔮 Planned Improvements
+* **Live Audio Waveform:** Connect an `AnalyserNode` to an HTML `<canvas>` element to display a real-time visual waveform as tracks play.
